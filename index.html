@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WEE Market — Crée ta boutique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Splash / Header -->
+  <header class="site-header">
+    <div class="brand">
+      <img id="global-logo" src="" alt="WEE Market logo" class="logo hidden">
+      <span id="site-title">WEE Market</span>
+    </div>
+    <nav id="top-nav" class="top-nav hidden">
+      <button id="nav-dashboard" class="nav-btn">Tableau de bord</button>
+      <button id="nav-logout" class="nav-btn">Se déconnecter</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="app">
+
+    <!-- AUTH (connexion / inscription) -->
+    <section id="auth-area" class="card center">
+      <h1>WEE Market</h1>
+      <p class="muted">Crée ta boutique et vends facilement — paiement 1€ avant accès</p>
+
+      <div id="auth-forms" class="auth-forms">
+        <!-- Connexion -->
+        <form id="login-form" class="form">
+          <h2>Connexion</h2>
+          <div class="field"><input id="login-email" type="email" placeholder=" " required><label>Email</label></div>
+          <div class="field"><input id="login-pass" type="password" placeholder=" " required><label>Mot de passe</label></div>
+          <div class="row">
+            <button type="button" class="btn primary" id="btn-login">Se connecter</button>
+            <button type="button" class="btn" id="btn-show-register">Créer un compte</button>
+          </div>
+          <div id="login-msg" class="message"></div>
+        </form>
+
+        <!-- Inscription -->
+        <form id="register-form" class="form hidden">
+          <h2>Inscription</h2>
+          <div class="field"><input id="reg-name" type="text" placeholder=" " required><label>Nom complet</label></div>
+          <div class="field"><input id="reg-email" type="email" placeholder=" " required><label>Email</label></div>
+          <div class="field"><input id="reg-pass" type="password" placeholder=" " required><label>Mot de passe</label></div>
+          <div class="field"><input id="reg-pass2" type="password" placeholder=" " required><label>Confirmer</label></div>
+          <div class="row">
+            <button type="button" class="btn primary" id="btn-register">S'inscrire</button>
+            <button type="button" class="btn" id="btn-show-login">Connexion</button>
+          </div>
+          <div id="reg-msg" class="message"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment-area" class="card center hidden">
+      <h2>Paiement requis</h2>
+      <p>Paye <strong>1€</strong> pour activer ta boutique WEE Market et accéder au marché.</p>
+      <div id="payment-options" class="payment-options">
+        <div class="payment-method" data-method="OM">OM</div>
+        <div class="payment-method" data-method="WAVE">WAVE</div>
+        <div class="payment-method" data-method="Carte GAB">Carte GAB</div>
+        <div class="payment-method" data-method="Free Money">Free Money</div>
+      </div>
+      <div class="row">
+        <button id="btn-pay" class="btn primary">Payer 1€</button>
+        <button id="btn-pay-cancel" class="btn">Annuler</button>
+      </div>
+      <div id="pay-msg" class="message"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden dashboard">
+      <aside class="sidebar card">
+        <div class="shop-header">
+          <div class="shop-logo-wrap">
+            <img id="shop-logo" src="" alt="Logo boutique" class="shop-logo hidden">
+            <div id="shop-logo-placeholder" class="shop-logo-placeholder">W</div>
+          </div>
+          <div class="shop-info">
+            <h3 id="shop-name-display">Ma Boutique</h3>
+            <p id="shop-desc-display" class="muted small">Description de la boutique...</p>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <button class="menu-btn" data-section="home">Accueil</button>
+          <button class="menu-btn" data-section="products">Produits</button>
+          <button class="menu-btn" data-section="market">Marché</button>
+          <button class="menu-btn" data-section="settings">Paramètres</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btn-logout-side" class="btn">Se déconnecter</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="dash-top">
+          <div class="stats">
+            <div class="stat card">
+              <div class="stat-title">Ventes</div>
+              <div id="stat-sales" class="stat-value">0</div>
+            </div>
+            <div class="stat card">
+              <div class="stat-title">Produits</div>
+              <div id="stat-products" class="stat-value">0</div>
+            </div>
+            <div class="stat card">
+              <div class="stat-title">Visiteurs</div>
+              <div id="stat-visitors" class="stat-value">0</div>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button id="btn-new-product" class="btn primary">+ Ajouter un produit</button>
+            <button id="btn-sim-sale" class="btn">Simuler vente</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- HOME -->
+          <div id="section-home" class="section">
+            <h2>Tableau de bord — Accueil</h2>
+            <p>Surveille tes ventes, tes produits et tes visiteurs en temps réel (simulé pour la démo).</p>
+            <div id="home-panels" class="grid">
+              <!-- dynamic panels -->
+            </div>
+          </div>
+
+          <!-- PRODUCTS -->
+          <div id="section-products" class="section hidden">
+            <h2>Produits</h2>
+            <div id="empty-placeholder" class="empty-placeholder">
+              <button id="center-add" class="big-add">+</button>
+              <p>Ajoute ton premier produit</p>
+            </div>
+
+            <div id="product-form" class="card hidden form-inline">
+              <h3>Ajouter / Modifier un produit</h3>
+              <div class="field"><input id="prod-name" type="text" placeholder="Nom du produit"></div>
+              <div class="field"><input id="prod-price" type="number" placeholder="Prix €"></div>
+              <div class="field"><textarea id="prod-desc" rows="3" placeholder="Description"></textarea></div>
+              <div class="field"><textarea id="prod-specs" rows="2" placeholder="Caractéristiques (séparées par virgule)"></textarea></div>
+              <div class="field"><input id="prod-img" type="file" accept="image/*"></div>
+              <div class="row">
+                <button id="btn-save-prod" class="btn primary">Enregistrer produit</button>
+                <button id="btn-cancel-prod" class="btn">Annuler</button>
+              </div>
+              <div id="prod-msg" class="message"></div>
+            </div>
+
+            <div id="prod-list" class="grid"></div>
+          </div>
+
+          <!-- MARKET -->
+          <div id="section-market" class="section hidden">
+            <h2>Marché</h2>
+            <p>Produits disponibles chez d'autres boutiques (exemples simulés)</p>
+            <div id="market-list" class="grid"></div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div id="section-settings" class="section hidden">
+            <h2>Paramètres</h2>
+            <div class="card">
+              <label>Nom de la boutique</label>
+              <input id="shop-name" type="text" placeholder="Nom de la boutique">
+
+              <label>Email de contact</label>
+              <input id="shop-email" type="email" placeholder="Email">
+
+              <label>Couleur principale</label>
+              <input id="shop-color" type="color" value="#f97316">
+
+              <label>Logo (galerie/explorateur)</label>
+              <input id="shop-logo-input" type="file" accept="image/*">
+
+              <label>Description de la boutique</label>
+              <textarea id="shop-desc" rows="3" placeholder="Décris ta boutique..."></textarea>
+
+              <div class="row">
+                <button id="btn-save-settings" class="btn primary">Enregistrer</button>
+                <button id="btn-reset-settings" class="btn">Réinitialiser</button>
+              </div>
+              <div id="settings-msg" class="message"></div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>Prototype WEE Market — Démo</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

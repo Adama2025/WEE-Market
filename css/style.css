@@ -1,0 +1,84 @@
+:root{
+  --primary: #f97316;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.08);
+  --maxwidth: 1200px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);font-family:'Montserrat',sans-serif;color:var(--text)}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:transparent;max-width:var(--maxwidth);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.site-title{font-weight:800;font-family:'Bangers',cursive}
+.logo{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.top-nav .nav-btn{background:transparent;border:1px solid #eee;padding:8px 12px;border-radius:8px;margin-left:8px}
+
+/* Main */
+#app{max-width:var(--maxwidth);margin:18px auto;padding:0 18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;gap:12px;align-items:center;margin-top:12px}
+.btn{padding:10px 14px;border-radius:10px;border:0;background:#e8e8e8;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--primary);color:#000}
+.field{width:100%;display:flex;flex-direction:column;gap:6px}
+.field input, .field textarea{padding:10px;border-radius:8px;border:1px solid #e6e7eb;font-size:14px}
+.message{min-height:18px;color:#dc2626;margin-top:8px}
+
+/* Payment */
+.payment-options{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.payment-method{padding:10px 14px;border-radius:10px;background:#fff;border:2px solid transparent;cursor:pointer}
+.payment-method.selected{border-color:var(--primary)}
+
+/* Dashboard layout */
+.dashboard{display:flex;height:78vh;border-radius:12px;overflow:hidden}
+.sidebar{width:260px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.shop-header{display:flex;gap:12px;align-items:center}
+.shop-logo{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.shop-logo-placeholder{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#fff,#f3f4f6);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.shop-info h3{margin:0}
+.menu{display:flex;flex-direction:column;gap:8px}
+.menu-btn{padding:10px;border-radius:8px;background:transparent;border:1px solid #f0f0f0;text-align:left;cursor:pointer}
+
+/* main area */
+.main-area{flex:1;display:flex;flex-direction:column}
+.dash-top{display:flex;justify-content:space-between;align-items:center;padding:14px}
+.stats{display:flex;gap:12px}
+.stat{padding:12px;border-radius:10px;min-width:140px}
+.stat-title{font-size:13px;color:var(--muted)}
+.stat-value{font-size:22px;font-weight:800;margin-top:6px}
+
+/* content */
+.content{padding:18px;height:calc(78vh - 120px);overflow:auto}
+.section{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+
+/* product cards */
+.prod-card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.prod-card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.prod-card h4{margin:8px 0 4px}
+.prod-card p{margin:0;font-size:14px;color:var(--muted)}
+
+/* empty placeholder with large + */
+.empty-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;border-radius:10px;background:#fff}
+.big-add{font-size:48px;width:120px;height:120px;border-radius:999px;border:0;background:linear-gradient(180deg,var(--primary),#ffb380);color:#000;cursor:pointer}
+
+/* forms small */
+.form-inline .field{margin-bottom:10px}
+.form-inline .row{justify-content:flex-end}
+
+/* footer */
+.site-footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+
+/* responsiveness */
+@media(max-width:900px){
+  .dashboard{flex-direction:column;height:auto}
+  .sidebar{width:100%;display:flex;flex-direction:row;gap:12px;align-items:center;padding:12px}
+  .main-area{padding:12px}
+  .stats{flex-wrap:wrap}
+}
